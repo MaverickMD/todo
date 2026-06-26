@@ -27,7 +27,7 @@ body{
 }
 
 #taskList {
-    display:hidden;
+    display:none;
 }
 
 #addTask{

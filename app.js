@@ -13,67 +13,102 @@ const gameRules = new Utility()
 
 
 class Task{
-    status = "pending";
+    isComplete = false;
     creationDate = new Date();
     id = gameRules.id;
 
     constructor(text){
         this.text = text
-        
-        
+    }
+
+    get task(){
+        const task = {
+            id: this.id,
+            isComplete: this.isComplete,
+            creationDate: this.creationDate,
+            text: this.text
+        }
+        return task
+    }
+    toggleStatus(){
+        return !this.isComplete
     }
 }
-const taskList = [];
+
+const UI = {
+
+        taskInputElement: document.querySelector('#taskInput'),
+        taskListElement: document.querySelector('#taskList'), // changing for future expansion
+        addBtn: document.querySelector('#addBtn'),
+
+    processInput(){
+        const userInput = this.taskInputElement.value.trim()
+        this.taskInputElement.value = '';
+        return userInput
+    },
+
+    renderTaskItem(task){
+        if (this.taskListElement.style.display = 'none'){
+            this.taskListElement.style.display = 'block';
+            console.log('display property read')
+        }
+        const taskCheckbox = document.createElement('input');
+        taskCheckbox.setAttribute('type','checkbox');
+        taskCheckbox.setAttribute('id',task.id);
+        taskCheckbox.setAttribute('name',task.id);
+
+        const taskItem = document.createElement('label');
+        taskItem.setAttribute('for',task.id);
+        taskItem.textContent = task.text;
+
+        const deleteTaskBtn = document.createElement('button');
+        deleteTaskBtn.textContent = 'x';
+        deleteTaskBtn.id = 'deleteBtn';
+        deleteTaskBtn.classList.add('delete-btn');
+        
+        const taskItemElement = document.createElement('li');
+        taskItemElement.append(taskCheckbox,taskItem);
+
+        this.taskListElement.appendChild(taskItemElement);
+        taskItem.after(deleteTaskBtn);
+    }
+}
+
+// const taskInputElement = document.getElementById('taskInput');
+// const addBtn = document.getElementById('addBtn');
+
+const taskList = []
 
 
-
-
-
-const taskInputElement = document.getElementById('taskInput');
-const addBtn = document.getElementById('addBtn');
 
 addBtn.addEventListener('click', ()=>{
 
-    let taskInput = taskInputElement.value;
-    const task = new Task(taskInput)
-
-    taskInputElement.value = '';
+    let task = new Task(UI.processInput())
     taskList.push(task)
-    console.log(`id: ${task.id} \nstatus: ${task.status} \ncreationDate: ${task.creationDate.getMonth()+1}-${task.creationDate.getDate()}-${task.creationDate.getFullYear()}\ntext: ${task.text}`)
+    const tasksByIds = new Map(
+    taskList.map((task)=> [task.id,task])
+)
 
-    const taskListElement = document.getElementById('taskList');
-    const taskItemElement = document.createElement('li');
-    const taskCheckbox = document.createElement('input');
-    const taskItem = document.createElement('label');
-    const deleteTaskBtn = document.createElement('button');
-    deleteTaskBtn.textContent = 'x';
-    deleteTaskBtn.id = 'deleteBtn';
-    deleteTaskBtn.classList.add('delete-btn');
-    taskCheckbox.setAttribute('type','checkbox');
-    taskCheckbox.setAttribute('id',task.id);
-    taskCheckbox.setAttribute('name',task.id);
-    taskItem.setAttribute('for',task.id);
-    taskItem.textContent = task.text;
-    taskItemElement.append(taskCheckbox,taskItem);
+    console.log(taskList,tasksByIds)
+    UI.renderTaskItem(task)
+//     console.log(task, taskList)
 
-    taskListElement.appendChild(taskItemElement);
-    taskItem.after(deleteTaskBtn);
+//     taskItem.addEventListener('click',()=>{
+//         task.status = 'complete';
+//         console.log(task)
+//     })
 
-    taskItem.addEventListener('click',()=>{
-        task.status = 'complete';
-        console.log(`id: ${task.id} \nstatus: ${task.status} \ncreationDate: ${task.creationDate.getMonth()+1}-${task.creationDate.getDate()}-${task.creationDate.getFullYear()}\ntext: ${task.text}`)
-    })
-
-    deleteTaskBtn.addEventListener('click',()=>{
-        taskItemElement.remove();
-        taskList.pop()
-        console.log(taskList)
-    })
-
+//     deleteTaskBtn.addEventListener('click',()=>{
+//         taskItemElement.remove();
+//         taskList.pop()
+//         console.log(taskList)
+//     })
+//     tasksByIds.set(task.id,task)
+// console.log(tasksByIds)
 
 })
 
-const taskItem = document.createElement('li');
+// const taskItem = document.createElement('li');
 
 
 
